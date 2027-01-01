@@ -19,3 +19,11 @@
 数値は判断の目安です。実機での印刷試験は行っていません。普通紙とラベル紙では送り方が変わるため、試し刷りを未使用のラベル用紙と重ね、光に透かして四隅と最下段を確認してください。
 
 この資料は SheetNudge の開発者が提供しています。測定と PDF の先頭 1 ページの補正は無料です。複数ページの一括補正と設定保存が必要な方には有料版もあります（1 名用、買い切り 6.90 米ドル）。個人情報や実際の宛名は GitHub に投稿しないでください。
+
+## 左右・上下の入力を見比べる
+
+[無料キットをダウンロード](https://github.com/fengmang06-boop/label-alignment-test/archive/refs/heads/main.zip)し、展開後に **Shift.html** を開きます。[A4 練習用 PDF](./A4-48-Practice.pdf) は 4 列 × 12 段、全 3 ページです。特定のラベル製品用のひな形ではありません。
+
+すべての段が右へ 2 mm、上へ 1.2 mm ずれる例です。「Show after correction」で補正後の位置を確認できます。[PDF 補正ツール](https://sheetnudge.comet-mink-8698.chatgpt.site/?utm_source=github#shift-only)で「Same shift everywhere」を選び、横に **2**、縦に **-1.2** と入力します。ツールが左へ 2 mm、下へ 1.2 mm 移動します。符号を自分で反転しないでください。
+
+先頭ページの書き出しは無料です。PDF 上で左上の枠の位置が左から 6 mm、上から 14.2 mm になれば正解です。実際の印刷には「Use my readings」を選び、ご自身で測定した値を使ってください。段ごとにずれ方が異なる場合は先に Check.html を使ってください。

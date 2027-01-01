@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Label shift calculator · Which way should I move my PDF?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#102e42;font:16px/1.48 system-ui,sans-serif}header,main,footer{width:min(94%,970px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #c9d6dd;gap:15px}header b{font-size:19px;letter-spacing:-.6px}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.3px;line-height:1.12;margin:30px 0 9px}p{margin:8px 0 17px}h2{font-size:20px;line-height:1.25;margin:0 0 14px}a,button{color:#124fbb;font-weight:650;text-underline-offset:3px}button,select,input{font:inherit;min-width:0;min-height:44px;border:1px solid #adbfcc;border-radius:8px;background:white;padding:9px 12px;color:inherit}button{cursor:pointer;font-weight:600;font-size:15px}button:hover{background:#f0f7ff}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fb963b;outline-offset:3px}section{border-radius:16px;background:white;padding:clamp(16px,3vw,28px);border:1px solid #d6e0e6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.dark{background:#102e42;color:white;min-width:0}.dark a{color:#aff4d0}.line{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.line button:first-child{background:#144fbf;color:white;border-color:transparent}.field{display:grid;grid-template-columns:minmax(76px,1fr) minmax(88px,1fr);gap:8px}label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}select{width:100%}.flag{display:inline-block;background:#ddeafc;color:#124597;font-size:13px;font-weight:700;border-radius:5px;padding:4px 8px;margin-bottom:12px}svg{width:100%;max-height:240px;display:block}small,footer{font-size:14px}footer{padding:20px 0 38px}#answer{font-size:19px;color:#a7f4c8;font-weight:670;margin:9px 0}#entry{font-variant-numeric:tabular-nums}#help{display:block;margin-top:10px;color:#cbdde9}.walk{margin-top:15px}ol{padding-left:22px;margin-bottom:12px}li{margin:6px 0}[hidden]{display:none!important}.intro{max-width:770px}.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:14px}.legend span:before{content:"";display:inline-block;vertical-align:middle;margin-right:6px;width:18px;border-top:2px dashed #98b8cf}.legend span+span:before{border-top:3px solid #ffad77}.legend.fixed span+span:before{border-color:#9bf5c1} @media(max-width:720px){.grid{grid-template-columns:1fr}header{font-size:14px}header b{font-size:17px}}
+</style></head>
+<body><header><b>SheetNudge</b><a href="Check.html">Compare two prints</a></header>
+<main><h1>Which way should I move my labels?</h1>
+<p class="intro">Start with where the ink landed on two test prints. Use this calculator only if the same shift repeats at every corner. Measure the offset from the intended position, not the distance to the paper edge.</p>
+<div class="grid"><section><span id="state" class="flag">Practice · 48 labels per page</span>
+<h2>Where did the ink land?</h2>
+<label for="pattern">Pattern across both sheets</label>
+<select id="pattern"><option value="same">Same shift on every row</option><option value="drift">Shift changes down the sheet</option><option value="random">Different on each print</option><option value="tilt">Slanted or curved lines</option></select>
+<div id="fields">
+<label for="x">Horizontal distance in mm</label><div class="field"><input id="x" type="number" min="0" max="6" step="0.1" inputmode="decimal"><select id="dx" aria-label="Horizontal direction"><option value="1">Right</option><option value="-1">Left</option></select></div>
+<label for="y">Vertical distance in mm</label><div class="field"><input id="y" type="number" min="0" max="6" step="0.1" inputmode="decimal"><select id="dy" aria-label="Vertical direction"><option value="1">Down</option><option value="-1">Up</option></select></div>
+<p><small>Enter 0 if aligned on one axis. Use distances up to 6 mm, in steps of 0.1 mm. Pick directions in the menus.</small></p></div>
+<div class="line"><button id="clear">Use my readings</button><button id="example">Reset example</button></div></section>
+<section class="dark"><h2>Correction preview</h2>
+<div id="preview"><svg viewBox="-9 -9 63.7 39.2" role="img" aria-label="Label outline compared with the position of the ink">
+<defs><pattern id="dot" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".11" fill="#47718a"/></pattern></defs>
+<rect x="-9" y="-9" width="63.7" height="39.2" rx="2" fill="url(#dot)"/>
+<rect width="45.7" height="21.2" rx="1" fill="none" stroke="#98b8cf" stroke-width=".5" stroke-dasharray="1 1"/>
+<g id="ink"><rect x=".14" y=".14" width="45.42" height="20.92" rx=".9" fill="#143e54" fill-opacity=".58" stroke="currentColor" stroke-width=".36"/>
+<text x="4" y="9.8" fill="currentColor" font-size="3.8" font-weight="bold">Bean lot 1 / 01</text><text x="4" y="15" font-size="2.65" fill="currentColor">Roast date 2026-12-30</text></g></svg>
+<div class="legend" id="legend"><span>Target</span><span id="inkname">Printed ink</span></div>
+<div class="line"><button id="toggle">Show after correction</button></div></div>
+<div role="status" aria-live="polite"><p id="answer"></p><div id="entry"></div></div>
+<a id="open" href="https://sheetnudge.comet-mink-8698.chatgpt.site/?utm_source=github#shift-only" target="_blank" rel="noopener noreferrer">Open the free PDF tool</a>
+<small id="help">Illustration only. Verify a fresh proof against your actual sheet before printing a batch.</small>
+</section></div>
+<section class="walk"><h2>Try it without wasting a sticker sheet</h2>
+<ol><li>Open <a href="A4-48-Practice.pdf" download>the three-page A4 practice PDF</a>. It has 48 fictional coffee labels per page. No branded stock is assumed.</li>
+<li>Suppose every label prints 2 mm right and 1.2 mm up. Select <b>Reset example</b> and compare the two positions.</li>
+<li>In the <a href="https://sheetnudge.comet-mink-8698.chatgpt.site/?utm_source=github#shift-only" target="_blank" rel="noopener noreferrer">online PDF tool</a>, open the sample, choose <b>Same shift everywhere</b> and enter <b>2</b> horizontally and <b>-1.2</b> vertically. The tool reverses the error for you.</li>
+<li>Export page 1 free. In the file, the top-left rectangle starts 6 mm from the left and 14.2 mm from the top. The uncorrected distances were 8 mm and 13 mm. Check the last row too.</li></ol>
+<small>These example numbers simulate a printer fault. For a real job, print twice at 100% and measure your own sheets. The dashed target is schematic. The diagram cannot detect clipping or paper-feed changes.</small></section></main>
+<footer>Works offline with the extracted files. The optional PDF tool opens the SheetNudge website. No readings are sent from this calculator.</footer>
+<script>
+const id=s=>document.getElementById(s)
+let demo=true,after=false
+const fmt=n=>Number(n.toFixed(1)).toString()
+const signed=fmt
+function render(){
+ const reason=id('pattern').value
+ id('fields').hidden=reason!=='same'
+ id('state').textContent=demo?'Practice · 48 labels per page':'Your measurements'
+ id('preview').hidden=id('open').hidden=true
+ id('entry').textContent=''
+ const warn=m=>{id('answer').textContent=m}
+ if(reason==='drift')return warn('A single move will leave some rows off. Check Actual Size, paper size and template spacing. Compare two gauge prints.')
+ if(reason==='random')return warn('Stop and retest the feed. Check tray guides and media settings. A fixed shift cannot correct varying prints.')
+ if(reason==='tilt')return warn('Check skew and paper guides. A straight move cannot correct an angle or curve.')
+ if(['x','y'].some(k=>!Number.isFinite(id(k).valueAsNumber)||!id(k).validity.valid))return warn('Enter both distances from 0 to 6 mm in steps of 0.1 mm.')
+ const x=id('x').valueAsNumber*Number(id('dx').value),y=id('y').valueAsNumber*Number(id('dy').value)
+ if(!x&&!y)return warn('No shift to correct. Keep your original PDF.')
+ const move=[x?fmt(Math.abs(x))+' mm '+(x>0?'left':'right'):'',y?fmt(Math.abs(y))+' mm '+(y>0?'up':'down'):''].filter(Boolean)
+ id('preview').hidden=id('open').hidden=false
+ id('ink').setAttribute('transform',after?'translate(0 0)':'translate('+x+' '+y+')')
+ id('ink').style.color=after?'#9bf5c1':'#ffad77'
+ id('legend').classList.toggle('fixed',after)
+ id('inkname').textContent=after?'Predicted ink':'Printed ink'
+ id('toggle').textContent=after?'Show original shift':'Show after correction'
+ warn('Move the PDF '+move.join(' and ')+'.')
+ id('entry').textContent='In SheetNudge, enter the observed shift once. Horizontal '+signed(x)+' mm, vertical '+signed(y)+' mm. Do not reverse the signs.'
+}
+function start(example){
+ demo=example;after=false;id('pattern').value='same';id('x').value=example?'2':'';id('y').value=example?'1.2':''
+ id('dx').value='1';id('dy').value=example?'-1':'1';render()
+}
+for(const k of ['pattern','x','dx','y','dy'])id(k).oninput=()=>{
+ if(demo){for(const v of ['x','y'])if(k!==v)id(v).value='';if(k!=='dy')id('dy').value='1'}
+ demo=false;after=false;render()
+}
+id('example').onclick=()=>start(true);id('clear').onclick=()=>{start(false);id('x').focus()}
+id('toggle').onclick=()=>{after=!after;render()};start(true)
+</script></body></html>
