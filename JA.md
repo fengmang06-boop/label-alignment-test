@@ -4,6 +4,12 @@
 
 [ブラウザーで無料チェック（英語）](https://sheetnudge.comet-mink-8698.chatgpt.site/label-alignment-test?utm_source=github) ・ [A4 テスト用紙](./A4-Gauge.pdf) ・ [レターサイズ](./Letter-Gauge.pdf)
 
+## A4 ラベル 144 枚の無料練習
+
+ZIP の展開や印刷は不要です。[元の 3 ページ PDF](https://github.com/fengmang06-boop/label-alignment-test/raw/refs/heads/main/A4-48-Practice.pdf) を保存し、[無料補正ツール](https://sheetnudge.comet-mink-8698.chatgpt.site/?utm_source=github#shift-only) の「Open PDF」で開きます。全体が右へ 2 mm、上へ 1.2 mm ずれる例です。「Same shift everywhere」で横に **2**、縦に **-1.2** を入力します。「Export page 1 free」で書き出し、[正解の先頭ページ](https://github.com/fengmang06-boop/label-alignment-test/raw/refs/heads/main/A4-48-Expected-page-1.pdf) と同じ倍率で四隅を比べます。数値は練習用です。実際の印刷にはご自身の測定値を使ってください。
+
+## 普通紙を使う手順
+
 1. オフラインで使う場合は、GitHub の「Code → Download ZIP」から一式をダウンロードし、展開後に Check.html を開きます。PDF は同じフォルダーに置いてください。
 2. 用紙サイズを A4 に合わせます。普通紙に同じ設定で 2 回印刷します。縦向き、実際のサイズ（100%）を選び、用紙に合わせる設定やフチなし拡大を解除します。
 3. 紙の端から最も近い十字の中心までを mm で測ります。入力順は Left（左）、Right（右）、Top（上）、Bottom（下）です。基準は各 20 mm です。ずれの量ではなく、実測した距離を入力してください。

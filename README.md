@@ -4,24 +4,28 @@ If the first row of address labels fits but the last row misses, moving the enti
 
 [**Run the free two-print check in your browser**](https://sheetnudge.comet-mink-8698.chatgpt.site/label-alignment-test?utm_source=github) · [A4 test PDF](./A4-Gauge.pdf) · [US Letter test PDF](./Letter-Gauge.pdf) · [日本語の手順](./JA.md)
 
-## Which way should I move a label that prints too far right?
+## A4 label practice
 
-[**Download the free kit (ZIP)**](https://github.com/fengmang06-boop/label-alignment-test/archive/refs/heads/main.zip) and extract the folder. Open **Shift.html** for a visual calculator that works offline. It shows what to type into the PDF tool and which way the artwork will move. For a real job, choose **Use my readings** to clear the example. If the top and bottom rows differ or each print changes, use **Check.html** first.
+**Try a 144-label coffee order without printing or unzipping anything.** Three A4 pages, 48 labels per page. Use desktop Chrome or Edge. I make SheetNudge. This exercise and the first-page export are free.
 
-### Practice with a 48-up A4 sheet
+1. [Download the original three-page PDF](https://github.com/fengmang06-boop/label-alignment-test/raw/refs/heads/main/A4-48-Practice.pdf). The coffee lots are fictional.
+2. [Open the free shift tool](https://sheetnudge.comet-mink-8698.chatgpt.site/?utm_source=github#shift-only). Select **Open PDF**, choose the file you saved and check that it says **A4** and **3 page(s)**.
+3. Imagine the ink always lands **2 mm right** and **1.2 mm up**. Under **Same shift everywhere**, enter `2` in the first box and `-1.2` in the second. The tool moves the PDF left and down for you.
+4. Select **Export page 1 free**. [Download the expected one-page result](https://github.com/fengmang06-boop/label-alignment-test/raw/refs/heads/main/A4-48-Expected-page-1.pdf) and compare at the same zoom. Switch between tabs to check the top-left and bottom-right corners. The borders should stay in place.
 
-1. [Open the three-page practice PDF](./A4-48-Practice.pdf). It uses fictional coffee lots, with 4 columns and 12 rows per page. This is a training sheet, not a template for a specific stock.
-2. Imagine all 48 labels land **2 mm right and 1.2 mm up**. In Shift.html, switch between the original and predicted print. The right correction is 2 mm left and 1.2 mm down.
-3. For a digital proof, open the practice PDF in the [free first-page tool](https://sheetnudge.comet-mink-8698.chatgpt.site/?utm_source=github#shift-only). Choose **Same shift everywhere** and enter **2** horizontally and **-1.2** vertically. Enter the observed error once. Reversing it yourself doubles the error on paper.
-4. Check the exported first page against these distances to the **center of the border stroke**, measured in the PDF. All 48 rectangles should move together.
-
-| Point | Original | Corrected |
+| Border position in the file | Original | Expected export |
 |---|---:|---:|
 | Left edge to first column | 8 mm | 6 mm |
 | Top edge to first row | 13 mm | 14.2 mm |
 | Top edge to last row | 266 mm | 267.2 mm |
 
-Use your own measurements before printing actual stock. Check for clipped edges, especially if your printer has large unprintable margins.
+If the first box starts **10 mm** from the left and **11.8 mm** from the top, the signs were reversed. Reopen the original and enter `2` and `-1.2`. Applying the same correction twice compounds the shift.
+
+The distances are to the center of each border stroke. This example uses a 4 × 12 grid, independent of any specific label brand. Use your own measurements for a real job and check for clipped edges. If rows drift progressively or the feed varies, [check two plain-paper prints first](https://sheetnudge.comet-mink-8698.chatgpt.site/label-alignment-test?utm_source=github).
+
+## Which way should I move a label that prints too far right?
+
+[**Download the free kit (ZIP)**](https://github.com/fengmang06-boop/label-alignment-test/archive/refs/heads/main.zip) and extract the folder. Open **Shift.html** for a visual calculator that works offline. It shows what to type into the PDF tool and which way the artwork will move. For a real job, choose **Use my readings** to clear the example. If the top and bottom rows differ or each print changes, use **Check.html** first.
 
 ## Use the test offline
 1. Choose **Code → Download ZIP**, extract the folder, then open **Check.html** in a desktop browser. The calculator needs no server, packages, sign-in, or upload. Keep the extracted files together.
